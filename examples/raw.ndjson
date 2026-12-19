@@ -1,0 +1,12 @@
+{"metric":"http_req_duration","type":"Point","data":{"value":1.778,"tags":{"dwa_due_ms":"0","dwa_run":"single-01","dwa_slot":"a","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"value":0,"tags":{"dwa_due_ms":"0","dwa_run":"single-01","dwa_slot":"a","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"dwa_completed_ms","type":"Point","data":{"value":7,"tags":{"dwa_due_ms":"0","dwa_run":"single-01","dwa_slot":"a","dwa_workload":"pulse"}}}
+{"metric":"http_req_duration","type":"Point","data":{"value":0.908,"tags":{"dwa_due_ms":"150","dwa_run":"single-01","dwa_slot":"b","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"value":0,"tags":{"dwa_due_ms":"150","dwa_run":"single-01","dwa_slot":"b","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"dwa_completed_ms","type":"Point","data":{"value":552,"tags":{"dwa_due_ms":"150","dwa_run":"single-01","dwa_slot":"b","dwa_workload":"pulse"}}}
+{"metric":"http_req_duration","type":"Point","data":{"value":0.713,"tags":{"dwa_due_ms":"850","dwa_run":"single-01","dwa_slot":"c","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"value":0,"tags":{"dwa_due_ms":"850","dwa_run":"single-01","dwa_slot":"c","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"dwa_completed_ms","type":"Point","data":{"value":851,"tags":{"dwa_due_ms":"850","dwa_run":"single-01","dwa_slot":"c","dwa_workload":"pulse"}}}
+{"metric":"http_req_duration","type":"Point","data":{"value":3.158,"tags":{"dwa_due_ms":"1000","dwa_run":"single-01","dwa_slot":"d","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"http_req_failed","type":"Point","data":{"value":0,"tags":{"dwa_due_ms":"1000","dwa_run":"single-01","dwa_slot":"d","dwa_workload":"pulse","expected_response":"true","status":"200"}}}
+{"metric":"dwa_completed_ms","type":"Point","data":{"value":1004,"tags":{"dwa_due_ms":"1000","dwa_run":"single-01","dwa_slot":"d","dwa_workload":"pulse"}}}

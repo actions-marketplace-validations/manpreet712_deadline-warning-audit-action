@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Verify Deadline Warning Audit
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        run: python3 -B -m unittest discover -v
+      - name: Make a synthetic copy without the final receipt
+        run: |
+          mkdir incomplete
+          cp examples/plan.json incomplete/
+          sed '$d' examples/raw.ndjson > incomplete/raw.ndjson
+      - name: One scheduled miss within budget
+        id: within
+        uses: ./
+        with:
+          capture: examples
+          max-misses: '1'
+      - name: The same capture over budget
+        id: over
+        uses: ./
+        continue-on-error: true
+        with:
+          capture: examples
+          max-misses: '0'
+      - name: Missing receipt prevents a score
+        id: incomplete
+        uses: ./
+        continue-on-error: true
+        with:
+          capture: incomplete
+          max-misses: '4'
+      - name: Explicit synthetic example
+        id: bundled
+        uses: ./
+        with:
+          sample: 'true'
+          max-misses: '1'
+          summary: 'false'
+      - name: Verify outcomes and outputs
+        env:
+          WITHIN: ${{ toJSON(steps.within) }}
+          OVER: ${{ toJSON(steps.over) }}
+          INCOMPLETE: ${{ toJSON(steps.incomplete) }}
+          BUNDLED: ${{ toJSON(steps.bundled) }}
+        run: |
+          python3 -I -B - <<'PY'
+          import json
+          import os
+
+          for case, decision, code in [
+              ("WITHIN", "PASS", "0"), ("OVER", "FAIL", "1"),
+              ("INCOMPLETE", "INVALID", "2"), ("BUNDLED", "PASS", "0"),
+          ]:
+              step = json.loads(os.environ[case])
+              outputs = step["outputs"]
+              expected = ("success" if code == "0" else "failure", decision,
+                          code, "true" if case == "BUNDLED" else "false")
+              actual = (step["outcome"], outputs["decision"], outputs["exit-code"], outputs["synthetic"])
+              if actual != expected:
+                  raise SystemExit(f"{case} failed the action contract")
+              keys = ("requests", "deadline-ms", "http-misses", "scheduled-misses", "scheduled-only-misses")
+              counts = tuple(outputs.get(k, "") for k in keys)
+              if counts != (("",) * 5 if code == "2" else ("4", "250", "0", "1", "1")):
+                  raise SystemExit(f"{case} reported incorrect counts")
+              print(f"{case} verified")
+          PY

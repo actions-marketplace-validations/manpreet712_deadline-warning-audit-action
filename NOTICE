@@ -1,0 +1,7 @@
+Deadline Warning Audit toolkit
+Copyright 2026 Manpreet Singh Sachdeva
+
+Deadline Warning Audit Action includes a single-run adaptation of audit_k6.py
+and the synthetic plan.json and raw.ndjson from Deadline Warning Audit Toolkit
+v1.1.0. It retains the HTTP and scheduled-arrival measurement rules.
+https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/73663cf73b84a669445554083ba628f769c33d88

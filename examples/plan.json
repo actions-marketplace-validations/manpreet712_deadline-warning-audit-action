@@ -1,0 +1,28 @@
+{
+  "run": "single-01",
+  "deadline_ms": 250,
+  "workloads": [
+    {
+      "workload": "pulse",
+      "group": "lab",
+      "slots": [
+        {
+          "slot": "a",
+          "due_ms": 0
+        },
+        {
+          "slot": "b",
+          "due_ms": 150
+        },
+        {
+          "slot": "c",
+          "due_ms": 850
+        },
+        {
+          "slot": "d",
+          "due_ms": 1000
+        }
+      ]
+    }
+  ]
+}

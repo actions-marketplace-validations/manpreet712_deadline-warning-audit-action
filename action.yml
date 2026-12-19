@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Deadline Warning Audit
+description: Check a k6 run against a scheduled deadline and catch late requests that HTTP duration misses.
+author: Manpreet Singh Sachdeva
+branding:
+  icon: clock
+  color: purple
+
+inputs:
+  capture:
+    description: Workspace-relative directory containing plan.json and the tagged k6 raw.ndjson export.
+    required: false
+    default: ''
+  max-misses:
+    description: Maximum allowed count of requests late from scheduled arrival, inclusive.
+    required: true
+  sample:
+    description: Use the bundled four-request example instead of a workspace capture.
+    required: false
+    default: 'false'
+  summary:
+    description: Include aggregate counts in the GitHub job summary.
+    required: false
+    default: 'true'
+
+outputs:
+  decision:
+    description: PASS, FAIL or INVALID.
+    value: ${{ steps.audit.outputs.decision }}
+  exit-code:
+    description: '0 for PASS, 1 for FAIL and 2 for INVALID.'
+    value: ${{ steps.audit.outputs.exit-code }}
+  synthetic:
+    description: Whether the built-in example was selected.
+    value: ${{ steps.audit.outputs.synthetic }}
+  requests:
+    description: Total planned requests checked.
+    value: ${{ steps.audit.outputs.requests }}
+  deadline-ms:
+    description: Deadline in whole milliseconds from the plan.
+    value: ${{ steps.audit.outputs.deadline-ms }}
+  http-misses:
+    description: Number of HTTP durations at or above the deadline.
+    value: ${{ steps.audit.outputs.http-misses }}
+  scheduled-misses:
+    description: Number of requests at or above the deadline from scheduled arrival.
+    value: ${{ steps.audit.outputs.scheduled-misses }}
+  scheduled-only-misses:
+    description: Scheduled misses with HTTP duration below the deadline.
+    value: ${{ steps.audit.outputs.scheduled-only-misses }}
+  max-misses:
+    description: Inclusive scheduled-miss budget.
+    value: ${{ steps.audit.outputs.max-misses }}
+
+runs:
+  using: composite
+  steps:
+    - name: Check scheduled arrivals against the deadline
+      id: audit
+      shell: bash
+      env:
+        DWA_CAPTURE: ${{ inputs.capture }}
+        DWA_MAX_MISSES: ${{ inputs.max-misses }}
+        DWA_SAMPLE: ${{ inputs.sample }}
+        DWA_SUMMARY: ${{ inputs.summary }}
+      run: python3 -I -B -S "$GITHUB_ACTION_PATH/run.py"
