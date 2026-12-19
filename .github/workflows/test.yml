@@ -80,3 +80,25 @@ jobs:
                   raise SystemExit(f"{case} reported incorrect counts")
               print(f"{case} verified")
           PY
+
+  pinned-example:
+    name: Check the published example pin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: {}
+    steps:
+      - name: Run the synthetic example without a checkout
+        id: check
+        uses: manpreet712/deadline-warning-audit-action@c84cee0733e60be5a1a3277dfe647a1b77ee89fc
+        with:
+          sample: 'true'
+          max-misses: '1'
+      - name: Confirm the example output
+        env:
+          RESULT: ${{ steps.check.outputs.decision }}
+          SYNTHETIC: ${{ steps.check.outputs.synthetic }}
+          EXIT_CODE: ${{ steps.check.outputs.exit-code }}
+        run: |
+          test "$RESULT" = PASS
+          test "$SYNTHETIC" = true
+          test "$EXIT_CODE" = 0
